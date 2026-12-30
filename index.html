@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dear Apollo — a little digital bouquet</title>
+    <meta
+      name="description"
+      content="A small personal scrapbook and digital bouquet made by Nelson for Apollo."
+    />
+    <meta name="theme-color" content="#F7F1E6" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%23E9BE50'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%2351483F'/%3E%3C/svg%3E"
+    />
+
+    <!-- Fonts: Nunito (body/UI) & Caveat (handwritten notes/annotations) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#bouquet">Skip to the bouquet</a>
+
+    <!-- Quiet bookmark navigation (reveals subtly after scrolling past intro) -->
+    <nav class="site-nav" id="site-nav" aria-label="Section navigation">
+      <div class="site-nav__inner">
+        <a class="site-nav__link" href="#intro" data-section="intro">intro</a>
+        <a class="site-nav__link" href="#bouquet" data-section="bouquet">bouquet</a>
+        <a class="site-nav__link" href="#midnight-club" data-section="midnight-club">midnight</a>
+        <a class="site-nav__link" href="#appreciate" data-section="appreciate">thanks</a>
+        <a class="site-nav__link" href="#letter" data-section="letter">note</a>
+      </div>
+    </nav>
+
+    <main id="top">
+      <!-- ================================================================
+           01. INTRODUCTION
+           ================================================================ -->
+      <section
+        class="intro-section"
+        id="intro"
+        aria-labelledby="intro-heading"
+        data-nav-theme="light"
+      >
+        <p class="intro-corner-note intro-corner-note--top" aria-hidden="true">
+          for apollo, from nelson
+        </p>
+        <p class="intro-corner-note intro-corner-note--bottom" aria-hidden="true">
+          handle with care (mostly silly)
+        </p>
+
+        <div class="container">
+          <div class="intro-inner">
+            <div class="intro-sticker-wrap intro-stagger">
+              <div class="intro-sticker">
+                <div
+                  class="sticker-frame sticker-frame--round accent-sunflower is-placeholder"
+                  data-sticker-slot
+                >
+                  <img
+                    class="sticker-img"
+                    src="assets/stickers/sun-character.png"
+                    alt="Hand-drawn smiling sun character illustration"
+                    decoding="async"
+                  />
+                  <div class="sticker-placeholder" aria-hidden="true">
+                    <svg class="sticker-placeholder__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2.5">
+                      <circle cx="12" cy="12" r="6" />
+                      <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+                    </svg>
+                    <span class="sticker-placeholder__tag">Sticker slot</span>
+                    <span class="sticker-placeholder__file">sun-character.png</span>
+                    <span class="sticker-placeholder__size">420×420px @2x</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <p class="label-kicker intro-stagger">A SMALL THING FOR YOU</p>
+
+            <h1 class="hand-heading intro-title intro-stagger" id="intro-heading">
+              hey, apollo!
+            </h1>
+
+            <p class="intro-lead intro-stagger">i made you a little something.</p>
+
+            <p class="intro-sub intro-stagger">
+              nothing grand, just a few things that remind me of you.
+            </p>
+
+            <div class="intro-stagger">
+              <button
+                type="button"
+                class="cta-btn"
+                id="open-gift-btn"
+                aria-controls="bouquet"
+              >
+                open your little gift <span aria-hidden="true">♡</span>
+              </button>
+            </div>
+
+            <p class="intro-hint intro-stagger">tap or scroll whenever you're ready</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="paper-divider" aria-hidden="true">
+        <span class="paper-divider__text">a little collection</span>
+      </div>
+
+      <!-- ================================================================
+           02. THE BOUQUET
+           ================================================================ -->
+      <section
+        class="bouquet-section"
+        id="bouquet"
+        aria-labelledby="bouquet-heading"
+        data-nav-theme="light"
+      >
+        <div class="container">
+          <header class="bouquet-header reveal-on-scroll">
+            <div class="bouquet-header__copy">
+              <p class="label-kicker">02 · THE BOUQUET</p>
+              <h2 class="section-title" id="bouquet-heading" tabindex="-1">
+                a flower for every little thing.
+              </h2>
+              <p class="section-lead">
+                not your ordinary bouquet. each little thing here reminds me of you.
+              </p>
+            </div>
+
+            <div class="discovery-status" aria-live="polite" aria-atomic="true">
+              <p class="discovery-text" id="discovery-text">
+                You've discovered 0 out of 11 little things.
+              </p>
+              <div class="discovery-track" id="discovery-track" aria-hidden="true"></div>
+              <p class="discovery-hint" id="discovery-hint">tap any sticker to read its note</p>
+            </div>
+          </header>
+
+          <div class="bouquet-stage-wrap">
+            <div class="bouquet-stage" id="bouquet-stage">
+              <!-- Delicate sage botanical stems fanning up from the paper wrap (tablet/desktop) -->
+              <svg
+                class="bouquet-stems"
+                viewBox="0 0 980 800"
+                preserveAspectRatio="none"
+                fill="none"
+                aria-hidden="true"
+              >
+                <!-- Soft curved stems meeting inside the kraft wrap at x=490, y=735 -->
+                <path d="M490 740 C490 570, 488 415, 490 290" stroke="#9EAD91" stroke-width="2.2" stroke-linecap="round" opacity="0.72" />
+                <path d="M490 740 C455 585, 325 395, 178 240" stroke="#9EAD91" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+                <path d="M490 740 C525 585, 655 395, 802 240" stroke="#9EAD91" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+                <path d="M490 740 C415 595, 245 485, 138 440" stroke="#9EAD91" stroke-width="1.6" stroke-linecap="round" opacity="0.54" />
+                <path d="M490 740 C565 595, 735 485, 842 435" stroke="#9EAD91" stroke-width="1.6" stroke-linecap="round" opacity="0.54" />
+                <path d="M490 740 C445 535, 340 315, 333 130" stroke="#9EAD91" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4" opacity="0.48" />
+                <path d="M490 740 C535 535, 640 315, 647 130" stroke="#9EAD91" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4" opacity="0.48" />
+                <path d="M490 740 C455 615, 375 515, 314 472" stroke="#9EAD91" stroke-width="1.5" stroke-linecap="round" opacity="0.5" />
+                <path d="M490 740 C525 615, 605 515, 666 460" stroke="#9EAD91" stroke-width="1.5" stroke-linecap="round" opacity="0.5" />
+                <path d="M490 740 C415 655, 325 625, 265 625" stroke="#9EAD91" stroke-width="1.4" stroke-linecap="round" opacity="0.45" />
+                <path d="M490 740 C565 655, 655 625, 715 625" stroke="#9EAD91" stroke-width="1.4" stroke-linecap="round" opacity="0.45" />
+
+                <!-- Restrained little sage leaf silhouettes -->
+                <path d="M352 485 C332 474, 326 456, 336 446 C352 450, 360 467, 352 485 Z" fill="#9EAD91" opacity="0.32" />
+                <path d="M628 472 C648 461, 654 443, 644 433 C628 437, 620 454, 628 472 Z" fill="#9EAD91" opacity="0.32" />
+                <path d="M430 395 C414 385, 412 368, 421 360 C434 366, 439 381, 430 395 Z" fill="#9EAD91" opacity="0.28" />
+                <path d="M548 383 C564 373, 566 356, 557 348 C544 354, 539 369, 548 383 Z" fill="#9EAD91" opacity="0.28" />
+              </svg>
+
+              <!-- Decorative companion smiling sun (sun.png) -->
+              <div class="bouquet-companion-sun" aria-hidden="true">
+                <div
+                  class="sticker-frame sticker-frame--round accent-sunflower is-placeholder"
+                  data-sticker-slot
+                >
+                  <img
+                    class="sticker-img"
+                    src="assets/stickers/sun.png"
+                    alt="Small smiling sun sticker"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="sticker-placeholder">
+                    <span class="sticker-placeholder__tag">Accent</span>
+                    <span class="sticker-placeholder__file">sun.png</span>
+                    <span class="sticker-placeholder__size">220×220</span>
+                  </div>
+                </div>
+                <p class="bouquet-companion-sun__caption">sunny charm</p>
+              </div>
+
+              <!-- 11 interactive bouquet sticker items rendered from centralized data in js/bouquet.js -->
+              <div class="bouquet-items" id="bouquet-items" role="list"></div>
+
+              <!-- Kraft-paper bouquet wrap -->
+              <div class="bouquet-wrap" aria-hidden="true">
+                <div class="bouquet-wrap__paper">
+                  <span class="bouquet-wrap__ribbon"></span>
+                  <span class="bouquet-wrap__tag">for apollo ♡</span>
+                </div>
+              </div>
+
+              <!-- Desktop anchored paper note popover / Mobile bottom sheet -->
+              <div
+                class="bouquet-note"
+                id="bouquet-note"
+                role="dialog"
+                aria-modal="false"
+                aria-labelledby="note-title"
+                aria-hidden="true"
+                hidden
+              >
+                <span class="note-tape" aria-hidden="true"></span>
+                <div class="bouquet-note__handle" aria-hidden="true"></div>
+
+                <div class="bouquet-note__top">
+                  <div>
+                    <p class="bouquet-note__index" id="note-index">01 of 11</p>
+                    <h3 class="bouquet-note__title" id="note-title">Sunflower</h3>
+                  </div>
+                  <button
+                    type="button"
+                    class="bouquet-note__close"
+                    id="note-close-btn"
+                    aria-label="Close note"
+                  >
+                    <span aria-hidden="true">×</span>
+                  </button>
+                </div>
+
+                <p class="bouquet-note__message" id="note-message"></p>
+
+                <div class="bouquet-note__nav">
+                  <button type="button" class="note-nav-btn" id="note-prev-btn">
+                    ← prev
+                  </button>
+                  <span class="bouquet-note__file" id="note-file"></span>
+                  <button type="button" class="note-nav-btn" id="note-next-btn">
+                    next →
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Subtle paper transition into The Midnight Club -->
+      <svg
+        class="midnight-transition"
+        viewBox="0 0 1440 60"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0,34 C180,14 340,48 540,30 C760,10 920,44 1140,26 C1280,14 1370,22 1440,30 L1440,60 L0,60 Z" />
+      </svg>
+
+      <!-- ================================================================
+           03. THE MIDNIGHT CLUB
+           ================================================================ -->
+      <section
+        class="midnight-section"
+        id="midnight-club"
+        aria-labelledby="midnight-heading"
+        data-nav-theme="dark"
+      >
+        <!-- Four minimal hairline star accents -->
+        <svg class="star-dot star-dot--1" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0l1.6 6.4L16 8l-6.4 1.6L8 16l-1.6-6.4L0 8l6.4-1.6z" />
+        </svg>
+        <svg class="star-dot star-dot--2" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0l1.6 6.4L16 8l-6.4 1.6L8 16l-1.6-6.4L0 8l6.4-1.6z" />
+        </svg>
+        <svg class="star-dot star-dot--3" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0l1.6 6.4L16 8l-6.4 1.6L8 16l-1.6-6.4L0 8l6.4-1.6z" />
+        </svg>
+        <svg class="star-dot star-dot--4" width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M8 0l1.6 6.4L16 8l-6.4 1.6L8 16l-1.6-6.4L0 8l6.4-1.6z" />
+        </svg>
+
+        <div class="container midnight-inner">
+          <div class="midnight-header-row reveal-on-scroll">
+            <header class="midnight-header">
+              <p class="label-kicker">03 · AFTER HOURS</p>
+              <h2 class="section-title" id="midnight-heading">
+                the midnight club <span aria-hidden="true">🌙</span>
+              </h2>
+              <p class="section-lead">
+                to the person i somehow only get to hang out with when it's already ridiculously late.
+              </p>
+            </header>
+
+            <div class="midnight-moon-slot" aria-hidden="true">
+              <div
+                class="sticker-frame sticker-frame--round is-placeholder"
+                data-sticker-slot
+              >
+                <img
+                  class="sticker-img"
+                  src="assets/stickers/moon.png"
+                  alt="Crescent moon illustration"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="sticker-placeholder">
+                  <span class="sticker-placeholder__tag">Sticker</span>
+                  <span class="sticker-placeholder__file">moon.png</span>
+                  <span class="sticker-placeholder__size">220×220</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="memories-wrap">
+            <!-- Subtle dotted connector line between Polaroids on tablet/desktop -->
+            <svg
+              class="memories-connector"
+              viewBox="0 0 1020 380"
+              preserveAspectRatio="none"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M190 190 C320 110, 420 270, 520 225 C640 175, 740 120, 840 195"
+                stroke="#F7F1E6"
+                stroke-opacity="0.28"
+                stroke-width="1.6"
+                stroke-dasharray="5 7"
+                stroke-linecap="round"
+              />
+            </svg>
+
+            <div class="memories-grid">
+              <article
+                class="polaroid polaroid--1"
+                style="--card-tilt: -2.4deg; --tape-tilt: -3deg; --reveal-delay: 0ms;"
+              >
+                <span class="polaroid__tape" aria-hidden="true"></span>
+                <div class="polaroid__photo is-placeholder" data-photo-slot>
+                  <img
+                    class="polaroid__img"
+                    src="assets/memories/memory-01.jpg"
+                    alt="Placeholder photo for late-night meetups"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="polaroid__placeholder" aria-hidden="true">
+                    <span class="polaroid__placeholder-label">Photo slot 01</span>
+                    <span class="polaroid__placeholder-file">assets/memories/memory-01.jpg</span>
+                    <span class="polaroid__placeholder-note">optional · 4:3.4 ratio</span>
+                  </div>
+                </div>
+                <div class="polaroid__body">
+                  <div class="polaroid__meta">
+                    <span class="polaroid__num">Memory 01</span>
+                  </div>
+                  <h3 class="polaroid__title">The late-night meetups</h3>
+                  <p class="polaroid__text">
+                    Normal people are already sleeping. Us? Finally making plans.
+                  </p>
+                </div>
+              </article>
+
+              <article
+                class="polaroid polaroid--2"
+                style="--card-tilt: 1.8deg; --tape-tilt: 2deg; --reveal-delay: 110ms;"
+              >
+                <span class="polaroid__tape" aria-hidden="true"></span>
+                <div class="polaroid__photo is-placeholder" data-photo-slot>
+                  <img
+                    class="polaroid__img"
+                    src="assets/memories/memory-02.jpg"
+                    alt="Placeholder photo for that laugh"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="polaroid__placeholder" aria-hidden="true">
+                    <span class="polaroid__placeholder-label">Photo slot 02</span>
+                    <span class="polaroid__placeholder-file">assets/memories/memory-02.jpg</span>
+                    <span class="polaroid__placeholder-note">optional · 4:3.4 ratio</span>
+                  </div>
+                </div>
+                <div class="polaroid__body">
+                  <div class="polaroid__meta">
+                    <span class="polaroid__num">Memory 02</span>
+                  </div>
+                  <h3 class="polaroid__title">The laugh</h3>
+                  <p class="polaroid__text">
+                    I swear, the way you laugh is one of my favorite things. Seriously, it's too cute lol.
+                  </p>
+                </div>
+              </article>
+
+              <article
+                class="polaroid polaroid--3"
+                style="--card-tilt: -1.6deg; --tape-tilt: 1.5deg; --reveal-delay: 220ms;"
+              >
+                <span class="polaroid__tape" aria-hidden="true"></span>
+                <div class="polaroid__photo is-placeholder" data-photo-slot>
+                  <img
+                    class="polaroid__img"
+                    src="assets/memories/memory-03.jpg"
+                    alt="Placeholder photo for little adventures"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="polaroid__placeholder" aria-hidden="true">
+                    <span class="polaroid__placeholder-label">Photo slot 03</span>
+                    <span class="polaroid__placeholder-file">assets/memories/memory-03.jpg</span>
+                    <span class="polaroid__placeholder-note">optional · 4:3.4 ratio</span>
+                  </div>
+                </div>
+                <div class="polaroid__body">
+                  <div class="polaroid__meta">
+                    <span class="polaroid__num">Memory 03</span>
+                  </div>
+                  <h3 class="polaroid__title">The little adventures</h3>
+                  <p class="polaroid__text">
+                    Random hangouts that I didn't realize I'd remember this much.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Transition back to warm paper -->
+      <svg
+        class="midnight-transition midnight-transition--bottom"
+        viewBox="0 0 1440 60"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path d="M0,26 C220,44 410,12 640,32 C890,50 1120,16 1440,30 L1440,60 L0,60 Z" />
+      </svg>
+
+      <!-- ================================================================
+           04. SOMETHING I APPRECIATE
+           ================================================================ -->
+      <section
+        class="appreciate-section"
+        id="appreciate"
+        aria-labelledby="appreciate-heading"
+        data-nav-theme="light"
+      >
+        <div class="container">
+          <div class="appreciate-grid reveal-on-scroll">
+            <div class="appreciate-copy">
+              <p class="label-kicker">04 · GRATITUDE</p>
+              <h2 class="section-title" id="appreciate-heading">
+                something i appreciate about you.
+              </h2>
+              <h3 class="appreciate-subheading">
+                You made room for me in your friendship.
+              </h3>
+              <p>
+                I don't think you realize how much it means to me that you saw me as someone you could trust and consider a close friend. That's something I genuinely appreciate.
+              </p>
+              <p>
+                And I hope you know that I never took that for granted, even if my actions didn't always communicate it properly.
+              </p>
+            </div>
+
+            <figure class="appreciate-illustration">
+              <div class="appreciate-sticker">
+                <div
+                  class="sticker-frame sticker-frame--organic accent-sage is-placeholder"
+                  data-sticker-slot
+                >
+                  <img
+                    class="sticker-img"
+                    src="assets/stickers/friendship-illustration.png"
+                    alt="Small illustration of two friendly characters, a sun and a sunflower"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="sticker-placeholder" aria-hidden="true">
+                    <svg class="sticker-placeholder__mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2.5 2.5">
+                      <circle cx="9" cy="12" r="4" />
+                      <circle cx="15.5" cy="11" r="4" />
+                    </svg>
+                    <span class="sticker-placeholder__tag">Illustration slot</span>
+                    <span class="sticker-placeholder__file">friendship-illustration.png</span>
+                    <span class="sticker-placeholder__size">460×460px @2x</span>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="appreciate-illustration__caption">
+                sun &amp; sunflower, quietly grateful
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <div class="paper-divider" aria-hidden="true">
+        <span class="paper-divider__text">a small letter</span>
+      </div>
+
+      <!-- ================================================================
+           05. THE APOLOGY LETTER
+           ================================================================ -->
+      <section
+        class="letter-section"
+        id="letter"
+        aria-labelledby="letter-heading"
+        data-nav-theme="light"
+      >
+        <div class="container">
+          <header class="letter-header reveal-on-scroll">
+            <p class="label-kicker">05 · A LITTLE NOTE</p>
+            <h2 class="section-title" id="letter-heading">one last little note.</h2>
+          </header>
+
+          <div class="letter-stack reveal-on-scroll">
+            <article class="letter-sheet" aria-label="Personal note from Nelson to Apollo">
+              <span class="letter-tape" aria-hidden="true"></span>
+
+              <p class="letter-salutation">hey, apollo!</p>
+
+              <div class="letter-body">
+                <p>I just wanted to say sorry.</p>
+                <p>
+                  I know I haven't always been the best when it comes to communicating, and sometimes I don't really know how to express what's going on in my head. I know that can be frustrating, and I'm sorry if I made you feel like I didn't care or appreciate our friendship.
+                </p>
+                <p>I actually do. More than I probably show.</p>
+                <p>
+                  I appreciate how you've made me feel like someone you can trust and consider a close friend. And honestly, I wouldn't want you to think that I don't value that just because I sometimes struggle to show it properly.
+                </p>
+                <p>
+                  I'm not making this to explain myself all over again or to ask for anything. I just wanted to acknowledge my part and let you know that I'm sorry.
+                </p>
+                <p>
+                  So here's a little bouquet of random things that remind me of you. From sunflowers to McFlurries to our ridiculously late hangouts. Some things are silly, some are oddly specific, but they all made me think of you.
+                </p>
+                <p>I hope you like it.</p>
+                <p>
+                  take care always, apollo. and please don't lose that cute laugh of yours lol.
+                </p>
+              </div>
+
+              <div class="letter-closing">
+                <p class="letter-signature">— nelson <span aria-hidden="true">♡</span></p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================================================================
+         FOOTER
+         ================================================================ -->
+    <footer class="site-footer" data-nav-theme="light">
+      <div class="container">
+        <div class="footer-inner">
+          <div class="footer-sunflower" aria-hidden="true">
+            <div
+              class="sticker-frame sticker-frame--round accent-sunflower is-placeholder"
+              data-sticker-slot
+            >
+              <img
+                class="sticker-img"
+                src="assets/stickers/sunflower.png"
+                alt="Small sunflower illustration"
+                loading="lazy"
+                decoding="async"
+              />
+              <div class="sticker-placeholder">
+                <span class="sticker-placeholder__tag">Reuse</span>
+                <span class="sticker-placeholder__file">sunflower.png</span>
+              </div>
+            </div>
+          </div>
+
+          <h2 class="footer-title">and that's my little bouquet for you.</h2>
+
+          <p class="footer-text">
+            no need to say anything. i just wanted to make this little thing for you.
+          </p>
+
+          <p class="footer-signature">
+            made with a little thought, by nelson <span aria-hidden="true">♡</span>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Backdrop for mobile bottom sheet -->
+    <div class="note-backdrop" id="note-backdrop" aria-hidden="true"></div>
+
+    <script src="js/bouquet.js" defer></script>
+    <script src="js/animations.js" defer></script>
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
